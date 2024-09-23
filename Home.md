@@ -24,26 +24,31 @@ For now the integration will only give you a service call to set the charging sp
 
 I might add a ui element to set charging speed and select charging mode later. For now you can do that manually using a input_number helper and an automation. Something like :
 
-`input_number:`
-  `smappee_charging_speed:`
-    `name: Charging Speed`
-    `min: 0`
-    `max: 32`
-    `step: 1`
-    `unit_of_measurement: "A"`
-    `icon: mdi:flash`
 
-`automation:`
-  `- alias: Set Charging Speed via Slider`
-    `trigger:`
-      `platform: state`
-      `entity_id: input_number.smappee_charging_speed`
-    `action:`
-      `service: smappee_charging_profiles.set_charging_mode`
-      `data:`
-        `serial: "YOUR_SERIAL_NUMBER"  # Replace with your charging station serial`
-        `mode: "NORMAL"  # You can adjust the mode based on your integration's needs`
-        `limit: "{{ states('input_number.smappee_charging_speed') | int }}"`
+```
+input_number:
+  smappee_charging_speed:
+    name: Charging Speed
+    min: 0
+    max: 32
+    step: 1
+    unit_of_measurement: "A"
+    icon: mdi:flash
+```
+
+```
+automation:
+  - alias: Set Charging Speed via Slider
+    trigger:
+      platform: state
+      entity_id: input_number.smappee_charging_speed
+    action:
+      service: smappee_charging_profiles.set_charging_mode
+      data:
+        serial: "YOUR_SERIAL_NUMBER"  # Replace with your charging station serial
+        mode: "NORMAL"  # You can adjust the mode based on your integration's needs
+        limit: "{{ states('input_number.smappee_charging_speed') | int }}"
+```
 
 You can also create an input select helper with the charging modes NORMAL, SMART and PAUSED and create an automation that triggers on changes of that and use:
 `mode: {{ states('input_select.smappee_charging_mode') }}`
