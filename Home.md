@@ -74,7 +74,7 @@ actions:
 
 Also, you need your serial number for the charger to make the service calls, wasn't able to find this in the api but you can find it in the Smappee app.
 
-The lovelace card to control this basic controller:
+The lovelace card to to show these helpers in the ui:
 
 ```
 type: entities
