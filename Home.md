@@ -38,7 +38,7 @@ input_number:
 An input select helper (trough yaml or ui  Settings/Devices/Helpers )
 ![image](https://github.com/user-attachments/assets/aa16bb54-b4f4-496a-a2db-29a6f25dba1a)
 
-
+Automation to change charging when slider is moved
 ```
 automation:
   - alias: Set Charging Speed via Slider
@@ -53,8 +53,9 @@ automation:
         limit: "{{ states('input_number.smappee_charging_speed') | int }}"
 ```
 
-```
+Automation to change charging mode when the input selector is changed
 
+```
 alias: smappee set charging mode
 description: ""
 mode: single
@@ -75,14 +76,14 @@ Also, you need your serial number for the charger to make the service calls, was
 
 The lovelace card to control this basic controller:
 
-´´´
+```
 type: entities
 entities:
   - entity: input_select.smappee_charging_mode
     name: Laadmode
   - entity: input_number.smappee_charging_speed
     name: Laadvermogen
-´´´
+```
 
 ![image](https://github.com/user-attachments/assets/85ffee8f-a000-4808-b4e5-2af7440e9d61)
 
