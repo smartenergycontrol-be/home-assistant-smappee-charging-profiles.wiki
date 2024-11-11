@@ -53,8 +53,21 @@ automation:
         limit: "{{ states('input_number.smappee_charging_speed') | int }}"
 ```
 
-You can also create an input select helper with the charging modes NORMAL, SMART and PAUSED and create an automation that triggers on changes of that and use:
-`mode: {{ states('input_select.smappee_charging_mode') }}`
+```
+alias: smappee set charging mode
+description: ""
+mode: single
+triggers:
+  - entity_id:
+      - input_select.smappee_charging_mode
+    trigger: state
+conditions: []
+actions:
+  - action: smappee_charging_profiles.set_charging_mode
+    data:
+      serial: "YOUR_SERIAL_NUMBER"  # Replace with your charging station serial
+      mode: "{{ states('input_select.smappee_charging_mode') }}"
+```
 
 
 Also, you need your serial number for the charger to make the service calls, wasn't able to find this in the api but you can find it in the Smappee app.
