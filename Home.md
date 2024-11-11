@@ -73,6 +73,7 @@ actions:
 Also, you need your serial number for the charger to make the service calls, wasn't able to find this in the api but you can find it in the Smappee app.
 
 The lovelace card to control this basic controller:
+
 ´´´
 type: entities
 entities:
@@ -81,6 +82,7 @@ entities:
   - entity: input_number.smappee_charging_speed
     name: Laadvermogen
 ´´´
+
 ![image](https://github.com/user-attachments/assets/85ffee8f-a000-4808-b4e5-2af7440e9d61)
 
 
