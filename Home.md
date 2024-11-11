@@ -54,6 +54,7 @@ automation:
 ```
 
 ```
+
 alias: smappee set charging mode
 description: ""
 mode: single
