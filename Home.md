@@ -35,6 +35,9 @@ input_number:
     unit_of_measurement: "A"
     icon: mdi:flash
 ```
+An input select helper (trough yaml or ui  Settings/Devices/Helpers )
+![image](https://github.com/user-attachments/assets/aa16bb54-b4f4-496a-a2db-29a6f25dba1a)
+
 
 ```
 automation:
@@ -55,5 +58,17 @@ You can also create an input select helper with the charging modes NORMAL, SMART
 
 
 Also, you need your serial number for the charger to make the service calls, wasn't able to find this in the api but you can find it in the Smappee app.
+
+The lovelace card to control this basic controller:
+´´´
+type: entities
+entities:
+  - entity: input_select.smappee_charging_mode
+    name: Laadmode
+  - entity: input_number.smappee_charging_speed
+    name: Laadvermogen
+´´´
+![image](https://github.com/user-attachments/assets/85ffee8f-a000-4808-b4e5-2af7440e9d61)
+
 
 
